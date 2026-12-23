@@ -71,6 +71,7 @@ label{display:block;font-size:.95rem}label input,label select,label textarea{mar
 .link{border:0;background:none;color:var(--pri);padding:0 4px;min-height:0;font-size:.92rem;text-decoration:underline;text-underline-offset:3px}
 #txCat{margin-top:3px}.addcat{display:flex;gap:8px;margin-top:12px}.addcat input{flex:1;min-width:0}
 #catRows{list-style:none;margin:12px 0 0;padding:0}#catRows li{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}#catRows li>span{overflow-wrap:anywhere;flex:1 1 150px}#catRows small{display:inline;margin-left:8px}#catRows button{min-height:36px;padding:4px 12px;font-size:.92rem}
+body.ro :is(#bAdd,#bCat,#bEvent,#bClear,#xImp,.e){display:none!important}
 .foot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;flex-wrap:wrap}
 .err{color:var(--bad);margin:12px 0 0}.err:empty{display:none}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:10px 16px;border-radius:10px;display:flex;gap:14px;align-items:center;max-width:calc(100vw - 24px);width:max-content;z-index:9}
@@ -82,7 +83,7 @@ label{display:block;font-size:.95rem}label input,label select,label textarea{mar
 @media print{header{background:none;color:#000;padding:0 0 12px}header p{color:#333}main.wrap{margin:0}.acts,.bar,.tools,.e,#toast{display:none!important}.card{break-inside:avoid}.list{break-inside:auto}body{background:#fff}.fill,.key{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
-<body>
+<body class="ro">
 <header><div class="wrap top">
  <div><h1 id="hEvent"></h1><p id="hMeta"></p></div>
  <div class="acts"><button id="bEvent">ข้อมูลงาน</button><button id="bFiles">ไฟล์และรายงาน</button><button id="bGh">ตั้งค่า GitHub</button></div>
@@ -143,11 +144,11 @@ label{display:block;font-size:.95rem}label input,label select,label textarea{mar
  <button id="xCsv">ดาวน์โหลดตารางสำหรับ Excel (.csv)</button><button id="xPrint">พิมพ์หรือบันทึกเป็น PDF</button><button id="xJson">ดาวน์โหลดข้อมูล (data.json)</button><button id="xImp">นำเข้าข้อมูลจากไฟล์ data.json</button><input type="file" id="xFile" accept=".json,application/json" hidden></div>
  <p class="err" role="alert"></p><div class="foot"><button data-close>ปิด</button></div></dialog>
 
-<dialog id="dGh" aria-labelledby="ghH"><form id="fmGh" novalidate><h2 id="ghH">ตั้งค่า GitHub</h2><p style="margin-top:0">ใช้เมื่อต้องการบันทึกข้อมูลขึ้น GitHub จากหน้านี้ ผู้ที่เข้ามาดูอย่างเดียวไม่ต้องตั้งค่า</p><div class="grid">
+<dialog id="dGh" aria-labelledby="ghH"><form id="fmGh" novalidate><h2 id="ghH">ตั้งค่า GitHub</h2><p style="margin-top:0">ต้องใส่โทเคนที่ใช้ได้ก่อน จึงจะเพิ่ม แก้ไข หรือลบข้อมูลได้ ผู้ที่เข้ามาดูอย่างเดียวไม่ต้องตั้งค่า</p><div class="grid">
  <label>ชื่อบัญชี (owner)<input name="owner" autocapitalize="off" spellcheck="false"></label><label>ชื่อ repository<input name="repo" autocapitalize="off" spellcheck="false"></label>
  <label>Branch<input name="branch" autocapitalize="off" spellcheck="false"></label><label>ตำแหน่งไฟล์<input name="path" autocapitalize="off" spellcheck="false"></label>
  <label class="full">Fine-grained token<input name="token" type="password" autocomplete="off"><small>ให้สิทธิ์ Contents: Read and write เฉพาะ repository นี้ โทเคนจะอยู่ในแท็บนี้เท่านั้น หายไปเมื่อปิดแท็บ และไม่ถูกเขียนลง data.json</small></label></div>
- <p class="err" role="alert"></p><div class="foot"><button type="button" data-close>ยกเลิก</button><button class="pri">ใช้ค่านี้</button></div></form></dialog>
+ <p class="err" role="alert"></p><div class="foot"><button type="button" id="bLock" class="danger">ออกจากโหมดแก้ไข</button><button type="button" data-close>ยกเลิก</button><button class="pri" id="ghOk">ใช้ค่านี้</button></div></form></dialog>
 
 <dialog id="dCf" aria-labelledby="cfH"><h2 id="cfH">ข้อมูลบน GitHub ไม่ตรงกับฉบับที่ท่านเริ่มแก้</h2><p>อาจมีคนอื่นบันทึกไปก่อนแล้ว หากเขียนทับ รายการที่เขาเพิ่มจะหายจากฉบับล่าสุด</p><div style="display:grid;gap:10px"><button id="cBack">ดาวน์โหลดฉบับของฉันเก็บไว้</button><button id="cTheirs">ใช้ฉบับบน GitHub และทิ้งการแก้ไขของฉัน</button><button id="cMine" class="danger">เขียนทับด้วยฉบับของฉัน</button></div><div class="foot"><button data-close>ยกเลิก</button></div></dialog>
 <dialog id="dAsk" aria-labelledby="askH"><h2 id="askH"></h2><p id="askP"></p><div class="foot"><button data-close>ยกเลิก</button><button class="pri" id="askOk"></button></div></dialog>
@@ -207,11 +208,12 @@ const json=()=>JSON.stringify(S,null,2)+"\n";
 
 /* ---------- แสดงผล ---------- */
 function render(){
+ document.body.classList.toggle("ro",!canEdit());
  const e=S.event,T=S.transactions,pick=(y,s)=>T.filter(t=>t.type===y&&(!s||t.status===s));
  const inP=sum(pick("income","paid")),inW=sum(pick("income","pending")),ouP=sum(pick("expense","paid")),ouW=sum(pick("expense","pending"));
  const bal=e.opening+inP-ouP,proj=bal+inW-ouW,all=ouP+ouW;
  $("hEvent").textContent=e.name||"งานเลี้ยงของชมรม";document.title=(e.name||"งานเลี้ยงของชมรม")+" | บัญชีรับจ่าย";
- $("hMeta").textContent=[e.club,e.date&&thDate(e.date,{day:"numeric",month:"long",year:"numeric"}),e.place].filter(Boolean).join(" · ")||"กด “ข้อมูลงาน” เพื่อใส่ชื่อชมรม วันที่ และสถานที่";
+ $("hMeta").textContent=[e.club,e.date&&thDate(e.date,{day:"numeric",month:"long",year:"numeric"}),e.place].filter(Boolean).join(" · ")||(canEdit()?"กด “ข้อมูลงาน” เพื่อใส่ชื่อชมรม วันที่ และสถานที่":"");
  const put=(id,v)=>{$(id).textContent=baht(v);$(id).classList.toggle("neg",satang(v)<0)};
  put("kBal",bal);$("kBal2").textContent=`รวมเงินยกมา ${baht(e.opening)} · เมื่อรับจ่ายครบจะเหลือ ${baht(proj)}`;
  put("kIn",inP);$("kIn2").textContent=inW?`รอรับอีก ${baht(inW)}`:"ไม่มียอดค้างรับ";
@@ -246,12 +248,13 @@ function list(){
   td("r amt num",(inc?"+":"−")+baht(t.amount));
   const w=el("div","ed"),e=el("button","","แก้ไข"),d=el("button","danger","ลบ");e.setAttribute("aria-label","แก้ไข "+t.title);d.setAttribute("aria-label","ลบ "+t.title);
   e.onclick=()=>openTx(t);d.onclick=()=>remove(t.id);w.append(e,d);td("e").append(w);return tr}));
- $("empty").hidden=!!f.length;$("empty").textContent=S.transactions.length?"ไม่พบรายการตามตัวกรองนี้":"ยังไม่มีรายการ กด “เพิ่มรายการ” เพื่อเริ่มบันทึก";
+ $("empty").hidden=!!f.length;$("empty").textContent=S.transactions.length?"ไม่พบรายการตามตัวกรองนี้":canEdit()?"ยังไม่มีรายการ กด “เพิ่มรายการ” เพื่อเริ่มบันทึก":"ยังไม่มีรายการ";
  const i=sum(f.filter(t=>t.type==="income")),o=sum(f.filter(t=>t.type==="expense"));
  $("count").textContent=f.length?`แสดง ${f.length} จาก ${S.transactions.length} รายการ · รับ ${baht(i)} · จ่าย ${baht(o)}`:"";
 }
+const canEdit=()=>{const c=cfg();return !!(c.token&&c.owner&&c.repo)};
 function status(msg){$("bSave").hidden=$("bDiscard").hidden=!dirty;$("bSave").disabled=saving;$("sync").classList.toggle("warn",dirty);
- $("syncText").textContent=msg||(saving?"กำลังบันทึกขึ้น GitHub…":dirty?"มีการแก้ไขที่อยู่ในเครื่องนี้เท่านั้น คนอื่นยังไม่เห็นจนกว่าจะบันทึกขึ้น GitHub":loadNote)}
+ $("syncText").textContent=msg||(saving?"กำลังบันทึกขึ้น GitHub…":dirty&&!canEdit()?"มีการแก้ไขค้างอยู่ในเครื่องนี้ ใส่โทเคนที่ “ตั้งค่า GitHub” เพื่อแก้ไขต่อหรือบันทึก":dirty?"มีการแก้ไขที่อยู่ในเครื่องนี้เท่านั้น คนอื่นยังไม่เห็นจนกว่าจะบันทึกขึ้น GitHub":canEdit()?`โหมดแก้ไข · ${loadNote}`:`ดูได้อย่างเดียว · ${loadNote} · ผู้ดูแลใส่โทเคนที่ “ตั้งค่า GitHub” เพื่อแก้ไข`)}
 let tm;function toast(m,onUndo){const t=$("toast"),b=t.children[1];t.children[0].textContent=m;b.hidden=!onUndo;b.onclick=()=>{t.hidden=true;onUndo()};t.hidden=false;clearTimeout(tm);tm=setTimeout(()=>t.hidden=true,onUndo?8000:4500)}
 
 /* ---------- แก้ไขข้อมูล ---------- */
@@ -332,12 +335,21 @@ async function remote(){const c=cfg();
  try{const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});if(r.ok){const b=await r.arrayBuffer();return {data:clean(JSON.parse(new TextDecoder().decode(b))),sha:await blobSha(b),from:"data.json"}}}catch{}
  return null}
 function use(r){S=r.data;base=r.sha;dirty=false;rev++;loadNote=r.from==="GitHub"?"ข้อมูลตรงกับฉบับล่าสุดบน GitHub":"โหลดข้อมูลจาก data.json แล้ว";store.del(L,KEY);render()}
-$("bGh").onclick=()=>{const c=cfg(),f=$("fmGh").elements;for(const k in c)f[k].value=c[k];open("dGh")};
+$("bGh").onclick=()=>{const c=cfg(),f=$("fmGh").elements;for(const k in c)f[k].value=c[k];$("bLock").hidden=!canEdit();open("dGh")};
 let afterGh=false;$("dGh").addEventListener("close",()=>afterGh=false);
-$("fmGh").onsubmit=e=>{e.preventDefault();const f=e.target.elements,c={};for(const k of ["owner","repo","branch","path"])c[k]=f[k].value.trim().replace(/^\/+|\/+$/g,"");
+$("bLock").onclick=()=>{mem="";store.del(SS,KEY+":tk");$("dGh").close();render();toast("ออกจากโหมดแก้ไขแล้ว")};
+/* ตรวจโทเคนกับ GitHub ก่อนเปิดให้แก้ไข คืนข้อความผิดพลาด หรือ "" เมื่อผ่าน */
+async function check(c){try{const r=await fetch(`https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}`,{cache:"no-store",headers:{Accept:"application/vnd.github+json",Authorization:"Bearer "+c.token}});
+ if(r.status===401)return "โทเคนไม่ถูกต้องหรือหมดอายุ";if(r.status===404)return "ไม่พบ repository หรือโทเคนไม่มีสิทธิ์เข้าถึง ตรวจชื่อบัญชีและชื่อ repository";
+ if(!r.ok)return `GitHub ตอบกลับด้วยรหัส ${r.status} ลองใหม่อีกครั้ง`;const j=await r.json();return j.permissions&&!j.permissions.push?"บัญชีของโทเคนนี้ไม่มีสิทธิ์เขียนใน repository":""}
+ catch{return "ตรวจโทเคนไม่ได้ ตรวจอินเทอร์เน็ตหรืออักขระแปลกปลอมในโทเคนแล้วลองใหม่"}}
+$("fmGh").onsubmit=async e=>{e.preventDefault();if($("ghOk").disabled)return;const er=$("fmGh").querySelector(".err");er.textContent="";const f=e.target.elements,c={};for(const k of ["owner","repo","branch","path"])c[k]=f[k].value.trim().replace(/^\/+|\/+$/g,"");
  if(!c.owner||!c.repo||!c.branch||!c.path){e.target.querySelector(".err").textContent="กรุณากรอกชื่อบัญชี repository branch และตำแหน่งไฟล์ให้ครบ";return}
- mem=f.token.value.trim();store.set(L,KEY+":gh",JSON.stringify(c));mem?store.set(SS,KEY+":tk",mem):store.del(SS,KEY+":tk");
- const go=afterGh&&mem;$("dGh").close();if(go)save();else toast("บันทึกการตั้งค่าในเครื่องนี้แล้ว")};
+ c.token=f.token.value.trim();if(!c.token){er.textContent="กรุณาใส่โทเคน";f.token.focus();return}
+ $("ghOk").disabled=true;$("ghOk").textContent="กำลังตรวจโทเคน…";const bad=await check(c);$("ghOk").disabled=false;$("ghOk").textContent="ใช้ค่านี้";
+ if(!$("dGh").open)return;if(bad){er.textContent=bad;return}
+ mem=c.token;delete c.token;store.set(L,KEY+":gh",JSON.stringify(c));mem?store.set(SS,KEY+":tk",mem):store.del(SS,KEY+":tk");
+ const go=afterGh&&mem;$("dGh").close();render();if(go)save();else toast("เปิดโหมดแก้ไขแล้ว")};
 async function save(force){
  const c=cfg();if(!c.token||!c.owner||!c.repo){$("bGh").click();afterGh=true;$("fmGh").querySelector(".err").textContent="กรอกข้อมูลให้ครบก่อน แล้วระบบจะบันทึกต่อให้";return}
  if(saving)return;saving=true;status();const at=rev,text=json();
