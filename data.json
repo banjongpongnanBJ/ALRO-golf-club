@@ -1,0 +1,122 @@
+{
+  "sample": true,
+  "event": {
+    "name": "งานเลี้ยงสังสรรค์ปีใหม่ 2570",
+    "club": "ชมรมตัวอย่าง",
+    "date": "2026-12-30",
+    "place": "ห้องจัดเลี้ยงตัวอย่าง",
+    "attendees": 80,
+    "opening": 5000,
+    "budget": 60000
+  },
+  "transactions": [
+    {
+      "id": "s1",
+      "date": "2026-12-01",
+      "type": "income",
+      "category": "ค่าสมาชิก",
+      "title": "เก็บค่าร่วมงาน รอบที่ 1",
+      "person": "สมาชิก 50 คน",
+      "amount": 25000,
+      "method": "พร้อมเพย์",
+      "status": "paid",
+      "note": "คนละ 500 บาท"
+    },
+    {
+      "id": "s2",
+      "date": "2026-12-05",
+      "type": "income",
+      "category": "เงินสนับสนุน",
+      "title": "ผู้สนับสนุนงาน",
+      "person": "ผู้สนับสนุน ก",
+      "amount": 15000,
+      "method": "โอนเงิน",
+      "status": "paid",
+      "note": ""
+    },
+    {
+      "id": "s3",
+      "date": "2026-12-08",
+      "type": "expense",
+      "category": "สถานที่",
+      "title": "มัดจำห้องจัดเลี้ยง",
+      "person": "ผู้ให้เช่าสถานที่",
+      "amount": 8000,
+      "method": "โอนเงิน",
+      "status": "paid",
+      "note": ""
+    },
+    {
+      "id": "s4",
+      "date": "2026-12-12",
+      "type": "expense",
+      "category": "ของรางวัล",
+      "title": "ของขวัญจับสลาก",
+      "person": "ฝ่ายกิจกรรม",
+      "amount": 7450.5,
+      "method": "เงินสด",
+      "status": "paid",
+      "note": ""
+    },
+    {
+      "id": "s5",
+      "date": "2026-12-15",
+      "type": "income",
+      "category": "ค่าสมาชิก",
+      "title": "เก็บค่าร่วมงาน รอบที่ 2",
+      "person": "สมาชิก 30 คน",
+      "amount": 15000,
+      "method": "พร้อมเพย์",
+      "status": "pending",
+      "note": "ครบกำหนด 28 ธ.ค."
+    },
+    {
+      "id": "s6",
+      "date": "2026-12-18",
+      "type": "expense",
+      "category": "อาหารและเครื่องดื่ม",
+      "title": "มัดจำค่าอาหาร 8 โต๊ะ",
+      "person": "ร้านอาหาร",
+      "amount": 10000,
+      "method": "โอนเงิน",
+      "status": "paid",
+      "note": ""
+    },
+    {
+      "id": "s7",
+      "date": "2026-12-20",
+      "type": "expense",
+      "category": "ตกแต่งสถานที่",
+      "title": "ฉากถ่ายภาพและลูกโป่ง",
+      "person": "ฝ่ายสถานที่",
+      "amount": 3200,
+      "method": "เงินสด",
+      "status": "paid",
+      "note": ""
+    },
+    {
+      "id": "s8",
+      "date": "2026-12-30",
+      "type": "expense",
+      "category": "อาหารและเครื่องดื่ม",
+      "title": "ค่าอาหารส่วนที่เหลือ",
+      "person": "ร้านอาหาร",
+      "amount": 14000,
+      "method": "โอนเงิน",
+      "status": "pending",
+      "note": "จ่ายวันงาน"
+    },
+    {
+      "id": "s9",
+      "date": "2026-12-30",
+      "type": "expense",
+      "category": "ดนตรีและเครื่องเสียง",
+      "title": "เครื่องเสียงและคาราโอเกะ",
+      "person": "ผู้ให้เช่าเครื่องเสียง",
+      "amount": 6000,
+      "method": "เงินสด",
+      "status": "pending",
+      "note": ""
+    }
+  ]
+}
