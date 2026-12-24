@@ -246,6 +246,18 @@
       "method": "โอนเงิน",
       "status": "paid",
       "note": ""
+    },
+    {
+      "id": "my25kjowxso3lj",
+      "date": "2026-12-25",
+      "type": "income",
+      "category": "ค่ากรีนฟี แคดดี้ จัดเลี้ยง",
+      "title": "พยอม",
+      "person": "",
+      "amount": 1500,
+      "method": "โอนเงิน",
+      "status": "paid",
+      "note": ""
     }
   ]
 }
