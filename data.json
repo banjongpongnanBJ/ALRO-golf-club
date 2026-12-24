@@ -234,6 +234,18 @@
       "method": "โอนเงิน",
       "status": "paid",
       "note": ""
+    },
+    {
+      "id": "my1b3otysvsrqv",
+      "date": "2026-12-24",
+      "type": "expense",
+      "category": "ค่ากรีนฟี แคดดี้",
+      "title": "จ่ายค่ากรีนฟี แคดดี้",
+      "person": "",
+      "amount": 15800,
+      "method": "โอนเงิน",
+      "status": "paid",
+      "note": ""
     }
   ]
 }
