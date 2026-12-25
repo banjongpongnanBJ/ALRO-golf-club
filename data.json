@@ -271,6 +271,18 @@
       "method": "โอนเงิน",
       "status": "paid",
       "note": ""
+    },
+    {
+      "id": "my3byxvu6muknj",
+      "date": "2026-12-26",
+      "type": "income",
+      "category": "ค่ากรีนฟี แคดดี้ จัดเลี้ยง",
+      "title": "จินดา",
+      "person": "",
+      "amount": 1500,
+      "method": "โอนเงิน",
+      "status": "paid",
+      "note": ""
     }
   ]
 }
