@@ -258,6 +258,18 @@
       "method": "โอนเงิน",
       "status": "paid",
       "note": ""
+    },
+    {
+      "id": "my292xc1g2qhgk",
+      "date": "2026-12-25",
+      "type": "income",
+      "category": "ค่ากรีนฟี แคดดี้ จัดเลี้ยง",
+      "title": "กรณ์",
+      "person": "",
+      "amount": 1500,
+      "method": "โอนเงิน",
+      "status": "paid",
+      "note": ""
     }
   ]
 }
