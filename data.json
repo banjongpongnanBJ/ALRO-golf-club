@@ -307,6 +307,18 @@
       "method": "เงินสด",
       "status": "paid",
       "note": ""
+    },
+    {
+      "id": "my446jc5c2kinz",
+      "date": "2026-12-26",
+      "type": "income",
+      "category": "ค่ากรีนฟี แคดดี้ จัดเลี้ยง",
+      "title": "อนุรักษ์",
+      "person": "",
+      "amount": 1500,
+      "method": "เงินสด",
+      "status": "paid",
+      "note": ""
     }
   ]
 }
