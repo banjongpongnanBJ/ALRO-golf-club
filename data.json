@@ -4,7 +4,7 @@
     "club": "ALRO golf club",
     "date": "2026-12-28",
     "place": "ในวันเสาร์ที่ 26 ธ.ค. 69 ณ สนามกานรัตน์ (สนามงู) ทีออฟเวลา 08.00 น.",
-    "attendees": 25,
+    "attendees": 26,
     "opening": 0,
     "budget": 0
   },
@@ -281,6 +281,30 @@
       "person": "",
       "amount": 1500,
       "method": "โอนเงิน",
+      "status": "paid",
+      "note": ""
+    },
+    {
+      "id": "my3p4a95jzlgds",
+      "date": "2026-12-26",
+      "type": "income",
+      "category": "ค่ากรีนฟี แคดดี้ จัดเลี้ยง",
+      "title": "กล้วย",
+      "person": "",
+      "amount": 1500,
+      "method": "เงินสด",
+      "status": "paid",
+      "note": ""
+    },
+    {
+      "id": "my3p509lijmsad",
+      "date": "2026-12-26",
+      "type": "income",
+      "category": "ค่ากรีนฟี แคดดี้ จัดเลี้ยง",
+      "title": "อุกฤษฏ์",
+      "person": "",
+      "amount": 1500,
+      "method": "เงินสด",
       "status": "paid",
       "note": ""
     }
