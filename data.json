@@ -319,6 +319,18 @@
       "method": "เงินสด",
       "status": "paid",
       "note": ""
+    },
+    {
+      "id": "my44at0kxlv51s",
+      "date": "2026-12-26",
+      "type": "expense",
+      "category": "ค่ากรีนฟี แคดดี้",
+      "title": "เพิ่ม",
+      "person": "",
+      "amount": 4350,
+      "method": "เงินสด",
+      "status": "paid",
+      "note": ""
     }
   ]
 }
