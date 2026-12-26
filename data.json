@@ -331,6 +331,18 @@
       "method": "เงินสด",
       "status": "paid",
       "note": ""
+    },
+    {
+      "id": "my4bue7bwj8xky",
+      "date": "2026-12-26",
+      "type": "expense",
+      "category": "อาหารและเครื่องดื่ม",
+      "title": "ค่าอาหาร",
+      "person": "",
+      "amount": 10515,
+      "method": "เงินสด",
+      "status": "paid",
+      "note": ""
     }
   ]
 }
